@@ -40,6 +40,8 @@ export default function Home() {
       </div>
 
       <header className="hero">
+        <div className="hero-img" aria-hidden="true" />
+        <div className="hero-shade" aria-hidden="true" />
         <nav className="float">
           <Logo />
           <ul>

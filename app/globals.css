@@ -155,3 +155,14 @@ footer a:hover{color:#fff;opacity:1}
  .hero-in{padding-top:150px}.hero h1{font-size:40px}
  .announce{font-size:13px}
 }
+/* real stock photos (Pexels, free licence), loaded by the visitor's browser */
+.hero{background:#2d4a42}
+.hero-img{position:absolute;inset:0;background:url(https://images.pexels.com/photos/5355723/pexels-photo-5355723.jpeg?auto=compress&cs=tinysrgb&w=1920) center 30%/cover no-repeat;transform:scaleX(-1)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,40,33,.88) 0%,rgba(9,40,33,.66) 38%,rgba(9,40,33,.12) 68%,rgba(9,40,33,0) 100%)}
+.hero .wrap{position:relative;z-index:1}
+nav.float{z-index:3}
+.ph{background:#dfeee7 url(https://images.pexels.com/photos/6627325/pexels-photo-6627325.jpeg?auto=compress&cs=tinysrgb&w=1200) center/cover no-repeat}
+@media (max-width:860px){
+ .hero-img{background-position:30% center;background-image:url(https://images.pexels.com/photos/5355723/pexels-photo-5355723.jpeg?auto=compress&cs=tinysrgb&w=1000)}
+ .hero-shade{background:linear-gradient(180deg,rgba(9,40,33,.55) 0%,rgba(9,40,33,.82) 45%,rgba(9,40,33,.9) 100%)}
+}
