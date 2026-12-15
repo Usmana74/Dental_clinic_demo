@@ -1,192 +1,242 @@
 import LeadForm from "./components/LeadForm";
 
-const services = [
-  { tag: "Everyday care", title: "Check-up and clean", text: "A full exam, digital X-rays and a gentle clean in one unhurried 45-minute visit.", price: "From Rs 4,500" },
-  { tag: "Same day", title: "Tooth pain and emergencies", text: "We hold slots every day for pain, swelling or a broken tooth. Call or book and we'll fit you in.", price: "From Rs 3,000" },
-  { tag: "Cosmetic", title: "Teeth whitening", text: "Up to eight shades brighter in one session, with care for sensitive teeth before and after.", price: "From Rs 18,000" },
-  { tag: "Orthodontics", title: "Braces and clear aligners", text: "See your finished smile on screen before you commit, with a monthly plan that fits.", price: "Free consultation" },
-  { tag: "Restorative", title: "Dental implants", text: "Permanent replacement teeth planned from a 3D scan, so they look and feel like your own.", price: "Fixed quote upfront" },
-  { tag: "Family", title: "Children's dentistry", text: "Short, playful first visits that teach children the dentist is nothing to fear.", price: "From Rs 3,500" },
+const treatments = [
+  { tag: "Free in December", title: "Check-up & cleaning", text: "Full exam, scale and polish, and X-rays if needed.", price: "Rs 3,500" },
+  { tag: "Most booked", title: "Teeth whitening", text: "In-chair whitening, up to 8 shades brighter in one visit.", price: "Rs 18,000" },
+  { tag: "Instalments", title: "Braces & aligners", text: "Metal, ceramic or clear aligners, with monthly plans.", price: "Rs 90,000" },
+  { tag: "Same day", title: "Root canal", text: "Painless, single-visit treatment with modern rotary tools.", price: "Rs 12,000" },
+  { tag: "Lifetime", title: "Dental implants", text: "Permanent replacement that looks and feels natural.", price: "Rs 120,000" },
+  { tag: "Kids", title: "Children's dentistry", text: "Calm first visits and fluoride care for ages 3 and up.", price: "Rs 2,500" },
 ];
 
-const steps = [
-  { n: "01", title: "Book in 30 seconds", text: "Leave your name and number. No payment, no account." },
-  { n: "02", title: "We call you back", text: "Within one working hour, to pick a time that suits you." },
-  { n: "03", title: "A calm first visit", text: "We explain everything and agree a fixed price before we start." },
-];
-
-const reviews = [
-  { quote: "I'd avoided the dentist for six years. They talked me through every step and I genuinely didn't feel a thing.", name: "Sara K.", detail: "Root canal, F-7" },
-  { quote: "Booked at midnight, got a call at nine the next morning, and was in the chair that Thursday.", name: "Omar R.", detail: "Emergency visit" },
-  { quote: "The price they quoted was the price I paid. My whole family comes here now, kids included.", name: "Ayesha M.", detail: "Family patient" },
+const stats = [
+  { n: "9,000+", t: "patients treated since 2010" },
+  { n: "4.9★", t: "average rating on Google" },
+  { n: "92%", t: "of patients come back for check-ups" },
+  { n: "<10 min", t: "average wait in the clinic" },
 ];
 
 const faqs = [
-  { q: "Do I need to pay when I book?", a: "No. Booking is free and you only pay after your visit, by card, bank transfer or cash." },
-  { q: "How quickly can I be seen?", a: "Most new patients are seen within the same week. Emergencies are seen the same day." },
-  { q: "Will it hurt?", a: "We use numbing gel before every injection and check in with you throughout. You can raise a hand to pause at any time." },
-  { q: "When are you open?", a: "Monday to Saturday, 10 AM to 9 PM. We're closed on Sundays." },
+  { q: "Do you take walk-ins?", a: "Yes, for emergencies. For everything else, book ahead so a dentist is free when you arrive." },
+  { q: "Can I pay in instalments?", a: "Braces, aligners and implants can be paid monthly. We explain the plan before you start." },
+  { q: "Is the first check-up really free?", a: "Yes, for new patients through December. X-rays are charged only if the dentist needs them." },
+  { q: "Where can I park?", a: "There is free parking in front of the clinic and on Street 5." },
 ];
+
+function Logo() {
+  return (
+    <a className="logo" href="#top" aria-label="BrightSmile Dental home">
+      <i aria-hidden="true" />
+      BrightSmile Dental
+    </a>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      <div className="announce">Now booking same-week appointments for new patients</div>
+      <div className="announce" id="top">
+        New patients: free first check-up in December. <a href="#book">Book a visit</a>
+      </div>
 
-      <header className="nav">
-        <div className="wrap nav-inner">
-          <a href="#" className="wordmark" aria-label="BrightSmile Dental home">
-            BrightSmile
-          </a>
-          <nav className="nav-links" aria-label="Main">
-            <a href="#services">Treatments</a>
-            <a href="#how">How it works</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#faq">FAQ</a>
-          </nav>
-          <a className="pill pill-primary pill-sm" href="#book">
-            Book a visit
-          </a>
+      <header className="hero">
+        <nav className="float">
+          <Logo />
+          <ul>
+            <li><a href="#treatments">Treatments</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <div className="act">
+            <a className="btn btn-outline hide-sm" href="tel:+92511234567">Call 051 123 4567</a>
+            <a className="btn btn-green" href="#book">Book a visit</a>
+          </div>
+        </nav>
+        <div className="wrap">
+          <div className="hero-in">
+            <h1 className="serif">
+              Gentle, modern dentistry for the whole <em>family</em>
+            </h1>
+            <p>Check-ups, whitening, braces and implants in F-7, Islamabad. Clear prices, no waiting rooms full of stress.</p>
+            <div className="ctas">
+              <a className="btn btn-white" href="#book">Book a visit</a>
+              <a className="btn btn-ghost" href="#treatments">See treatments</a>
+            </div>
+            <div className="rating">
+              <span className="stars">★★★★★</span> 4.9 from 380+ Google reviews
+            </div>
+          </div>
         </div>
       </header>
 
+      <div className="trust">
+        <div className="wrap">
+          <div><b>15+ years</b><br />serving Islamabad</div>
+          <div><b>Same-week</b><br />appointments</div>
+          <div><b>PMDC</b><br />registered dentists</div>
+          <div><b>Open 6 days</b><br />Mon–Sat, 10am–8pm</div>
+          <div><b>Card, cash</b><br />& easy instalments</div>
+        </div>
+      </div>
+
       <main>
-        <section className="hero">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow">Family and cosmetic dentistry · Islamabad</p>
-              <h1 className="display">
-                Dentistry that feels <em>calm</em>.
-              </h1>
-              <p className="lead">
-                Same-week appointments, evening hours and a fixed price agreed before we start. Gentle care for the
-                whole family.
-              </p>
-              <div className="rating" aria-label="Rated 4.9 out of 5 from over 600 reviews">
-                <span className="stars" aria-hidden="true">★★★★★</span>
-                <span>
-                  <strong>4.9</strong> from 600+ patient reviews
-                </span>
-              </div>
-            </div>
-            <div id="book" className="book-anchor">
-              <LeadForm />
-            </div>
-          </div>
-        </section>
-
-        <section className="facts" aria-label="Why patients choose us">
-          <div className="wrap facts-grid">
-            <div className="fact"><span className="fact-num">Same week</span><span>for new patients</span></div>
-            <div className="fact"><span className="fact-num">Until 9 PM</span><span>Monday to Saturday</span></div>
-            <div className="fact"><span className="fact-num">Fixed price</span><span>agreed before treatment</span></div>
-            <div className="fact"><span className="fact-num">12 years</span><span>caring for Islamabad</span></div>
-          </div>
-        </section>
-
-        <section className="section" id="services">
+        <section id="treatments">
           <div className="wrap">
-            <p className="eyebrow">Treatments</p>
-            <h2 className="h2">Everything your smile needs, under one roof.</h2>
+            <div className="eyebrow">Treatments</div>
+            <h2 className="serif">Care for every smile, <strong>priced up front</strong></h2>
+            <p className="lead">No surprises at the counter. Every treatment starts with a check-up and a written plan.</p>
             <div className="cards">
-              {services.map((s) => (
-                <article className="card" key={s.title}>
-                  <span className="chip">{s.tag}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  <span className="price">{s.price}</span>
+              {treatments.map((t) => (
+                <article className="card" key={t.title}>
+                  <span className="tag">{t.tag}</span>
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
+                  <div className="foot">
+                    <span>From {t.price}</span>
+                    <a href="#book">Book →</a>
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="band band-sage" id="how">
+        <section className="stats">
           <div className="wrap">
-            <p className="eyebrow">How it works</p>
-            <h2 className="h2">From booking to chair in three easy steps.</h2>
-            <ol className="steps">
-              {steps.map((s) => (
-                <li key={s.n}>
-                  <span className="step-n">{s.n}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="band band-ink" id="reviews">
-          <div className="wrap">
-            <p className="eyebrow eyebrow-dark">Patient stories</p>
-            <h2 className="h2 on-dark">In their own words.</h2>
-            <div className="cards three">
-              {reviews.map((r) => (
-                <figure className="review" key={r.name}>
-                  <span className="stars" aria-hidden="true">★★★★★</span>
-                  <blockquote>&ldquo;{r.quote}&rdquo;</blockquote>
-                  <figcaption>
-                    <strong>{r.name}</strong>
-                    <span>{r.detail}</span>
-                  </figcaption>
-                </figure>
+            <div className="eyebrow light">Why patients stay</div>
+            <h2 className="serif">Results you can <em>feel</em></h2>
+            <div className="grid4">
+              {stats.map((s) => (
+                <div className="stat" key={s.t}>
+                  <div className="n">{s.n}</div>
+                  <p>{s.t}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section" id="faq">
-          <div className="wrap faq-grid">
+        <section id="how">
+          <div className="wrap split">
+            <div className="ph" role="img" aria-label="Dentist with a patient" />
             <div>
-              <p className="eyebrow">Questions</p>
-              <h2 className="h2">Good to know before you come in.</h2>
-              <a className="pill pill-outline" href="#book">
-                Still unsure? Book a free call
-              </a>
-            </div>
-            <div className="faqs">
-              {faqs.map((f) => (
-                <details className="faq" key={f.q}>
-                  <summary>{f.q}</summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
+              <div className="eyebrow">How it works</div>
+              <h2 className="serif">Booking takes <strong>a minute</strong></h2>
+              <ol className="steps">
+                <li><span className="k">1</span><div><b>Send a request</b><span>Pick a treatment and a time that suits you.</span></div></li>
+                <li><span className="k">2</span><div><b>We call to confirm</b><span>Within 2 working hours, on phone or WhatsApp.</span></div></li>
+                <li><span className="k">3</span><div><b>Visit and get your plan</b><span>Written plan and price before any treatment.</span></div></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section className="cta">
-          <div className="wrap cta-inner">
-            <h2 className="display-2">Your calmest dental visit starts here.</h2>
-            <a className="pill pill-primary" href="#book">
-              Book your visit
-            </a>
+        <section className="reviews" id="reviews">
+          <div className="wrap">
+            <div className="eyebrow">Reviews</div>
+            <h2 className="serif">Hear it from <em>our patients</em></h2>
+            <div className="quotes">
+              <figure className="quote">
+                <blockquote>“I was scared of dentists for years. They explained every step and it didn&apos;t hurt at all. My smile looks brand new.”</blockquote>
+                <figcaption className="who"><span className="stars">★★★★★</span><b>Ayesha K.</b>Whitening patient, F-10</figcaption>
+              </figure>
+              <figure className="quote small-q">
+                <blockquote>“Booked online at night, got a call next morning and was seen the same evening.”</blockquote>
+                <figcaption className="who"><span className="stars">★★★★★</span><b>Hamza R.</b>Root canal, G-9</figcaption>
+              </figure>
+            </div>
           </div>
         </section>
+
+        <section id="book">
+          <div className="wrap book">
+            <div id="faq">
+              <div className="eyebrow">Book a visit</div>
+              <h2 className="serif">Ready when <strong>you are</strong></h2>
+              <p className="lead">Send a request and our front desk will call you back to confirm the time.</p>
+              <div className="faq">
+                {faqs.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}<span aria-hidden="true">+</span></summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+            <LeadForm />
+          </div>
+        </section>
+
+        <div className="cta">
+          <h2 className="serif">Your healthiest smile <em>starts here</em></h2>
+          <p className="lead">Free first check-up for new patients this December.</p>
+          <div className="ctas">
+            <a className="btn btn-green" href="#book">Book a visit</a>
+            <a className="btn btn-outline" href="https://wa.me/92511234567">WhatsApp us</a>
+          </div>
+        </div>
       </main>
 
-      <footer className="footer">
-        <div className="wrap footer-grid">
-          <div>
-            <span className="wordmark on-dark">BrightSmile</span>
-            <p>Gentle family and cosmetic dentistry.</p>
+      <footer id="contact">
+        <div className="wrap">
+          <div className="ftop">
+            <div>
+              <Logo />
+              <p className="fdim">Gentle family dentistry in Islamabad since 2010.</p>
+              <h4 className="mt">Follow us</h4>
+              <div className="soc">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Instagram">ig</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+                <a href="https://wa.me/92511234567" aria-label="WhatsApp">wa</a>
+              </div>
+            </div>
+            <div>
+              <h4>Treatments</h4>
+              <ul>{treatments.map((t) => <li key={t.title}><a href="#treatments">{t.title}</a></li>)}</ul>
+            </div>
+            <div>
+              <h4>Clinic</h4>
+              <ul>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#treatments">Prices</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#book">Book a visit</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Visit</h4>
+              <ul>
+                <li>Plot 12, Street 5, F-7/2, Islamabad</li>
+                <li><a href="tel:+92511234567">051 123 4567</a></li>
+                <li><a href="mailto:hello@brightsmile.pk">hello@brightsmile.pk</a></li>
+                <li>Mon–Sat 10am–8pm<br />Sun closed</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Stay in the loop</h4>
+              <p className="fdim">Check-up reminders and offers, once a month.</p>
+              <form className="sub" action="#" aria-label="Newsletter">
+                <input type="email" placeholder="Email address" aria-label="Email address" />
+                <button type="button">Subscribe</button>
+              </form>
+              <div className="fsmall"><span className="stars">★★★★★</span> 4.9 · based on 380+ Google reviews</div>
+            </div>
           </div>
-          <div>
-            <h4>Visit</h4>
-            <p>Monday to Saturday, 10 AM to 9 PM</p>
-            <p>Sundays closed</p>
-          </div>
-          <div>
-            <h4>Note</h4>
-            <p>BrightSmile is a demo business created for a portfolio project.</p>
+          <a className="map" href="https://maps.google.com/?q=F-7+Islamabad" target="_blank" rel="noreferrer">
+            <b>📍 Open in Google Maps</b>
+          </a>
+          <div className="legal">
+            <div>© 2026 BrightSmile Dental. All rights reserved.</div>
+            <div className="legal-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie policy</a><a href="#">Accessibility</a></div>
           </div>
         </div>
       </footer>
 
-      <a className="mobile-book pill pill-primary" href="#book">
-        Book a visit
-      </a>
+      <a className="mobile-book btn btn-green" href="#book">Book a visit</a>
     </>
   );
 }

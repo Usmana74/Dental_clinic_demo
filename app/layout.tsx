@@ -12,19 +12,19 @@ const serif = Fraunces({
 
 const sans = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "BrightSmile Dental | Calm, gentle dentistry in Islamabad",
+  title: "BrightSmile Dental | Gentle family dentistry in Islamabad",
   description:
     "Gentle family and cosmetic dentistry with same-week appointments, evening hours and fixed prices. Book your visit in 30 seconds.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f1e8",
+  themeColor: "#0d5c4b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
