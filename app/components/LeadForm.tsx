@@ -45,7 +45,7 @@ export default function LeadForm() {
       <div className="form-card success" role="status">
         <h3>Thank you, your request is in.</h3>
         <p>We&apos;ll call you within one working hour to confirm your appointment.</p>
-        <button className="btn btn-ghost" onClick={() => setStatus("idle")}>
+        <button className="pill pill-outline" onClick={() => setStatus("idle")}>
           Book another appointment
         </button>
       </div>
@@ -56,8 +56,9 @@ export default function LeadForm() {
     <form className="form-card" name="appointment" method="POST" onSubmit={handleSubmit}>
       <input type="hidden" name="form-name" value="appointment" />
       <input type="hidden" name="subject" value="New appointment request from BrightSmile website" />
-      <h3>Book your check-up</h3>
-      <p className="muted">Takes 30 seconds. No payment needed.</p>
+      <p className="eyebrow">Book a visit</p>
+      <h3>Request an appointment</h3>
+      <p className="muted">Takes 30 seconds. We call you back within one working hour.</p>
 
       <label>
         Full name
@@ -99,7 +100,7 @@ export default function LeadForm() {
       {/* Honeypot field: real visitors never see or fill this. */}
       <input name="bot-field" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
 
-      <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
+      <button className="pill pill-primary pill-block" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sending..." : "Request my appointment"}
       </button>
 
