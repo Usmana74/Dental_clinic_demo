@@ -14,16 +14,24 @@ export default function LeadForm() {
     setError("");
 
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const formData = new FormData(form);
 
     try {
-      const res = await fetch("/api/lead", {
+      // 1. Netlify Forms stores the lead and emails the owner.
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
+      });
+      if (!res.ok) throw new Error("We couldn't send your request. Please call us instead.");
+
+      // 2. Optional: also copy the lead to a Google Sheet if SHEET_WEBHOOK_URL is set.
+      fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error || "Something went wrong.");
+        body: JSON.stringify(Object.fromEntries(formData.entries())),
+      }).catch(() => {});
+
       setStatus("sent");
       form.reset();
     } catch (err) {
@@ -45,7 +53,9 @@ export default function LeadForm() {
   }
 
   return (
-    <form className="form-card" onSubmit={handleSubmit}>
+    <form className="form-card" name="appointment" method="POST" onSubmit={handleSubmit}>
+      <input type="hidden" name="form-name" value="appointment" />
+      <input type="hidden" name="subject" value="New appointment request from BrightSmile website" />
       <h3>Book your check-up</h3>
       <p className="muted">Takes 30 seconds. No payment needed.</p>
 
@@ -87,7 +97,7 @@ export default function LeadForm() {
       </label>
 
       {/* Honeypot field: real visitors never see or fill this. */}
-      <input name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+      <input name="bot-field" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
 
       <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sending..." : "Request my appointment"}

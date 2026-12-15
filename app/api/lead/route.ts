@@ -20,8 +20,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  // Bots fill the hidden "company" field. Pretend it worked and drop it.
-  if (clean(body.company, 100)) {
+  // Bots fill the hidden "bot-field" field. Pretend it worked and drop it.
+  if (clean(body["bot-field"], 100)) {
     return NextResponse.json({ ok: true });
   }
 
