@@ -37,7 +37,7 @@ export default function LeadForm() {
     return (
       <div className="form success" role="status">
         <h3>Thank you, your request is in.</h3>
-        <p className="muted">The front desk will call you to confirm a time. Clinic hours are Mon–Sat, 10am–9pm.</p>
+        <p className="muted">The front desk will call you to confirm a time. You can also WhatsApp us on 0333 371 1711.</p>
         <button className="btn btn-outline" onClick={() => setStatus("idle")}>
           Book another appointment
         </button>

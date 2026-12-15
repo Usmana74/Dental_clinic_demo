@@ -1,9 +1,10 @@
 import LeadForm from "./components/LeadForm";
 
-// Everything on this page comes from the clinic's public Google Maps and oladoc listings.
-// WhatsApp: the clinic has no public WhatsApp number yet. Put it here (e.g. "92300xxxxxxx")
-// and every WhatsApp button goes straight to the front desk.
-const WHATSAPP_NUMBER = "";
+// Everything on this page comes from the clinic's own site (perfectsmile.pk) and its
+// public Google Maps and oladoc listings.
+// WhatsApp: the clinic's mobile number, as listed on perfectsmile.pk.
+const WHATSAPP_NUMBER = "923333711711";
+const MOBILE_DISPLAY = "0333 371 1711";
 const PHONE_DISPLAY = "051 221 4513";
 const PHONE_TEL = "+92512214513";
 const MAPS_URL =
@@ -16,9 +17,9 @@ function wa(text: string) {
 const treatments = [
   { tag: "Start here", title: "Check-up & cleaning", text: "A full exam, scaling and polishing, with digital X-rays when they are needed." },
   { tag: "Cosmetic", title: "Veneers & smile makeovers", text: "Natural-looking veneers, with the shape, size and shade planned around your face." },
-  { tag: "Orthodontics", title: "Braces", text: "Straighter teeth for teens and adults, planned by a dentist with a diploma in orthodontics." },
+  { tag: "Orthodontics", title: "Braces & Invisalign", text: "Metal braces or clear Invisalign aligners, planned by a dentist with a diploma in orthodontics." },
   { tag: "Endodontics", title: "Root canal treatment", text: "Rotary root canal treatment to save a painful tooth instead of removing it." },
-  { tag: "Implantology", title: "Dental implants", text: "A fixed replacement for missing teeth, placed by a dentist trained in implantology." },
+  { tag: "Implantology", title: "Dental implants", text: "Fixed replacements for missing teeth, with a consultant implantologist on the team." },
   { tag: "Family", title: "Children's dentistry", text: "Gentle first visits and preventive care, so children grow up unafraid of the dentist." },
 ];
 
@@ -31,9 +32,17 @@ const stats = [
 
 const faqs = [
   { q: "Where exactly is the clinic?", a: "Street 1A, Main 10th, beside the Shell petrol pump in F-10 Markaz, Islamabad." },
-  { q: "What are your hours?", a: "Monday to Saturday, 10am to 9pm. The clinic is closed on Sunday." },
+  { q: "What are your hours?", a: "F-10 branch: Monday to Friday, 10:30am to 6pm. G-8 branch: Monday to Friday, 3pm to 8:30pm. Message us on WhatsApp to confirm a Saturday slot." },
+  { q: "Do you have another branch?", a: "Yes. Besides F-10 Markaz, Perfect Smile has a branch in G-8 Markaz with evening hours." },
   { q: "How much will my treatment cost?", a: "It depends on what the check-up finds. Send us a WhatsApp message with the treatment you need and we will give you an estimate before you visit." },
-  { q: "Who will treat me?", a: "Dr. Usman Rana (BDS, Diploma in Orthodontics, Diploma in Implantology), who has run Perfect Smile since 2001." },
+  { q: "Who will treat me?", a: "A team led by Dr. Usman Rana, with a general dentist, a prosthodontist and a consultant implantologist. Tell us your concern and we will book the right dentist." },
+];
+
+const team = [
+  { name: "Dr. Usman Rana", role: "Consultant Dental Surgeon & CEO" },
+  { name: "Dr. Sajid Ali Khan", role: "Consultant Dental Surgeon & Prosthodontist" },
+  { name: "Dr. Nouman Waris", role: "Consultant Implantologist" },
+  { name: "Dr. Rida", role: "General Dentist" },
 ];
 
 const reviews = [
@@ -62,7 +71,7 @@ export default function Home() {
           <Logo />
           <ul>
             <li><a href="#treatments">Treatments</a></li>
-            <li><a href="#doctor">Your dentist</a></li>
+            <li><a href="#doctor">Our dentists</a></li>
             <li><a href="#reviews">Reviews</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -77,7 +86,7 @@ export default function Home() {
             <h1 className="serif">
               25 years of careful, <em>natural-looking</em> smiles in F-10
             </h1>
-            <p>Dr. Usman Rana&apos;s family dental clinic in F-10 Markaz. Check-ups, veneers, braces, root canals and implants, by the dentist many families have trusted for over a decade.</p>
+            <p>Perfect Smile by Dr. Usman Rana, in F-10 and G-8 Markaz. Check-ups, veneers, Invisalign, root canals and implants, from a team many families have trusted for over a decade.</p>
             <div className="ctas">
               <a className="btn btn-white" href={wa("Hi Perfect Smile, I'd like to book an appointment.")}>Book on WhatsApp</a>
               <a className="btn btn-ghost" href="#book">Request a call back</a>
@@ -92,10 +101,10 @@ export default function Home() {
       <div className="trust">
         <div className="wrap">
           <div><b>Since 2001</b><br />in F-10 Markaz</div>
-          <div><b>BDS</b><br />Orthodontics &amp; Implantology diplomas</div>
+          <div><b>4 dentists</b><br />incl. implantologist &amp; prosthodontist</div>
           <div><b>78 five-star</b><br />Google reviews</div>
-          <div><b>Open 6 days</b><br />Mon–Sat, 10am–9pm</div>
-          <div><b>Easy to find</b><br />beside the Shell pump</div>
+          <div><b>2 branches</b><br />F-10 and G-8 Markaz</div>
+          <div><b>Book on WhatsApp</b><br />{MOBILE_DISPLAY}</div>
         </div>
       </div>
 
@@ -140,13 +149,13 @@ export default function Home() {
           <div className="wrap split">
             <div className="ph" role="img" aria-label="Dentist with a patient" />
             <div>
-              <div className="eyebrow">Your dentist</div>
-              <h2 className="serif">Dr. Usman <strong>Rana</strong></h2>
-              <p className="lead">BDS, D.ST., Diploma in Orthodontics and Diploma in Implantology, with further training in rotary endodontics and advanced implants. He founded Perfect Smile in 2001.</p>
+              <div className="eyebrow">Our dentists</div>
+              <h2 className="serif">Led by Dr. Usman <strong>Rana</strong></h2>
+              <p className="lead">BDS, D.ST., Diploma in Orthodontics and Diploma in Implantology. He founded Perfect Smile in 2001 and now leads a team of four.</p>
               <ol className="steps">
-                <li><span className="k">1</span><div><b>Message or call</b><span>Send a WhatsApp message or request a call back below.</span></div></li>
-                <li><span className="k">2</span><div><b>Pick a time</b><span>The front desk confirms a slot that suits you.</span></div></li>
-                <li><span className="k">3</span><div><b>Visit and get your plan</b><span>Check-up first, then a clear plan and price before treatment.</span></div></li>
+                {team.map((m, i) => (
+                  <li key={m.name}><span className="k">{i + 1}</span><div><b>{m.name}</b><span>{m.role}</span></div></li>
+                ))}
               </ol>
             </div>
           </div>
@@ -188,7 +197,7 @@ export default function Home() {
 
         <div className="cta">
           <h2 className="serif">Your next check-up <em>starts here</em></h2>
-          <p className="lead">Mon–Sat, 10am–9pm, beside the Shell pump in F-10 Markaz.</p>
+          <p className="lead">F-10 Markaz, beside the Shell pump, and G-8 Markaz. WhatsApp {MOBILE_DISPLAY}.</p>
           <div className="ctas">
             <a className="btn btn-green" href={wa("Hi Perfect Smile, I'd like to book an appointment.")}>Book on WhatsApp</a>
             <a className="btn btn-outline" href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</a>
@@ -201,8 +210,14 @@ export default function Home() {
           <div className="ftop">
             <div>
               <Logo />
-              <p className="fdim">Family and cosmetic dentistry in F-10 Markaz, Islamabad, since 2001.</p>
+              <p className="fdim">Family and cosmetic dentistry in Islamabad since 2001. F-10 and G-8 Markaz.</p>
               <div className="fsmall"><span className="stars">★★★★★</span> 4.8 · 82 Google reviews</div>
+              <h4 className="mt">Follow us</h4>
+              <div className="soc">
+                <a href="https://www.facebook.com/perfectsmiledental/" aria-label="Facebook" target="_blank" rel="noreferrer">f</a>
+                <a href="https://www.instagram.com/perfectsmile.dentist/" aria-label="Instagram" target="_blank" rel="noreferrer">ig</a>
+                <a href={wa("Hi Perfect Smile, I'd like to book an appointment.")} aria-label="WhatsApp">wa</a>
+              </div>
             </div>
             <div>
               <h4>Treatments</h4>
@@ -211,25 +226,27 @@ export default function Home() {
             <div>
               <h4>Clinic</h4>
               <ul>
-                <li><a href="#doctor">Your dentist</a></li>
+                <li><a href="#doctor">Our dentists</a></li>
                 <li><a href="#reviews">Reviews</a></li>
                 <li><a href="#faq">FAQ</a></li>
                 <li><a href="#book">Request a call back</a></li>
               </ul>
             </div>
             <div>
-              <h4>Visit</h4>
+              <h4>Contact</h4>
               <ul>
-                <li>Street 1A, Main 10th, beside Shell petrol pump, F-10 Markaz, Islamabad</li>
+                <li>F-10 Markaz: Street 1A, Main 10th, beside Shell petrol pump</li>
+                <li>G-8 Markaz, Islamabad</li>
                 <li><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></li>
-                <li><a href={wa("Hi Perfect Smile, I'd like to book an appointment.")}>WhatsApp</a></li>
+                <li><a href={wa("Hi Perfect Smile, I'd like to book an appointment.")}>WhatsApp {MOBILE_DISPLAY}</a></li>
+                <li><a href="mailto:info@perfectsmile.pk">info@perfectsmile.pk</a></li>
               </ul>
             </div>
             <div>
               <h4>Hours</h4>
               <ul>
-                <li>Monday–Saturday<br />10am–9pm</li>
-                <li>Sunday<br />Closed</li>
+                <li>F-10: Mon–Fri<br />10:30am–6pm</li>
+                <li>G-8: Mon–Fri<br />3pm–8:30pm</li>
               </ul>
             </div>
           </div>
@@ -237,7 +254,7 @@ export default function Home() {
             <b>📍 Open in Google Maps</b>
           </a>
           <div className="legal">
-            <div>Concept preview for Perfect Smile, F-10 Markaz. Not the official website. Details from public Google Maps and oladoc listings.</div>
+            <div>Concept preview for Perfect Smile, F-10 Markaz. Not the official website. Details from perfectsmile.pk and public Google Maps and oladoc listings.</div>
           </div>
         </div>
       </footer>
