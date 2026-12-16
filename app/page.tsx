@@ -52,7 +52,7 @@ export default function Home() {
             <li><a href="#contact">Contact</a></li>
           </ul>
           <div className="act">
-            <a className="btn btn-outline hide-sm" href="tel:+92511234567">Call 051 123 4567</a>
+            <a className="btn btn-outline hide-sm" href="tel:+92511234567">Call us</a>
             <a className="btn btn-green" href="#book">Book a visit</a>
           </div>
         </nav>
