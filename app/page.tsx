@@ -1,26 +1,12 @@
 import LeadForm from "./components/LeadForm";
-
-const treatments = [
-  { tag: "Free in December", title: "Check-up & cleaning", text: "Full exam, scale and polish, and X-rays if needed.", price: "Rs 3,500" },
-  { tag: "Most booked", title: "Teeth whitening", text: "In-chair whitening, up to 8 shades brighter in one visit.", price: "Rs 18,000" },
-  { tag: "Instalments", title: "Braces & aligners", text: "Metal, ceramic or clear aligners, with monthly plans.", price: "Rs 90,000" },
-  { tag: "Same day", title: "Root canal", text: "Painless, single-visit treatment with modern rotary tools.", price: "Rs 12,000" },
-  { tag: "Lifetime", title: "Dental implants", text: "Permanent replacement that looks and feels natural.", price: "Rs 120,000" },
-  { tag: "Kids", title: "Children's dentistry", text: "Calm first visits and fluoride care for ages 3 and up.", price: "Rs 2,500" },
-];
+import ChatWidget from "./components/ChatWidget";
+import { treatments, faqs } from "./lib/clinic";
 
 const stats = [
   { n: "9,000+", t: "patients treated since 2010" },
   { n: "4.9★", t: "average rating on Google" },
   { n: "92%", t: "of patients come back for check-ups" },
   { n: "<10 min", t: "average wait in the clinic" },
-];
-
-const faqs = [
-  { q: "Do you take walk-ins?", a: "Yes, for emergencies. For everything else, book ahead so a dentist is free when you arrive." },
-  { q: "Can I pay in instalments?", a: "Braces, aligners and implants can be paid monthly. We explain the plan before you start." },
-  { q: "Is the first check-up really free?", a: "Yes, for new patients through December. X-rays are charged only if the dentist needs them." },
-  { q: "Where can I park?", a: "There is free parking in front of the clinic and on Street 5." },
 ];
 
 function Logo() {
@@ -239,6 +225,7 @@ export default function Home() {
       </footer>
 
       <a className="mobile-book btn btn-green" href="#book">Book a visit</a>
+      <ChatWidget />
     </>
   );
 }
