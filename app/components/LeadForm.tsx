@@ -56,6 +56,7 @@ export default function LeadForm() {
     <form className="form" name="appointment" method="POST" onSubmit={handleSubmit}>
       <input type="hidden" name="form-name" value="appointment" />
       <input type="hidden" name="subject" value="New appointment request from BrightSmile website" />
+      <input type="hidden" name="source" value="Booking form" />
       <h3>Request an appointment</h3>
 
       <div className="f2">
