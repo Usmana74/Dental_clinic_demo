@@ -5,7 +5,6 @@ import { scriptedReply } from "../lib/scripted";
 import { treatments } from "../lib/clinic";
 
 type Msg = { role: "user" | "bot"; text: string; form?: boolean };
-type Variant = "a" | "b" | "c";
 
 const GREETING = "Hi! I'm the BrightSmile assistant. Ask me about prices, opening hours, location or treatments, or I can book you a visit.";
 const CHIPS = ["How much is whitening?", "When are you open?", "Where are you?", "Book a visit"];
@@ -14,13 +13,6 @@ function Spark() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
       <path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
-    </svg>
-  );
-}
-function Bubble() {
-  return (
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-      <path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4 21.5l4.6-2.2c1.1.3 2.2.4 3.4.4 5.5 0 10-3.9 10-8.6S17.5 3 12 3zm-4 9.6a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6zm4 0a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6zm4 0a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6z" />
     </svg>
   );
 }
@@ -86,10 +78,8 @@ function ChatLeadForm({ notes, onDone }: { notes: string; onDone: (name: string)
   );
 }
 
-export default function ChatWidget({ variant: initial = "b" }: { variant?: Variant }) {
-  const [variant, setVariant] = useState<Variant>(initial);
+export default function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const [teaser, setTeaser] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([{ role: "bot", text: GREETING }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -97,13 +87,8 @@ export default function ChatWidget({ variant: initial = "b" }: { variant?: Varia
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Preview helper: ?chat=a|b|c switches design, &open=1 opens the panel.
-    const q = new URLSearchParams(window.location.search);
-    const v = q.get("chat");
-    if (v === "a" || v === "b" || v === "c") setVariant(v);
-    if (q.get("open") === "1") setOpen(true);
-    const t = setTimeout(() => setTeaser(true), 4000);
-    return () => clearTimeout(t);
+    // ?open=1 opens the assistant straight away (handy for screenshots and demos).
+    if (new URLSearchParams(window.location.search).get("open") === "1") setOpen(true);
   }, []);
 
   useEffect(() => {
@@ -154,22 +139,10 @@ export default function ChatWidget({ variant: initial = "b" }: { variant?: Varia
   }
 
   const panel = (
-    <div className={`cw-panel cw-${variant}`} role="dialog" aria-label="Chat with BrightSmile assistant">
+    <div className="cw-panel" role="dialog" aria-label="Chat with BrightSmile assistant">
       <div className="cw-head">
-        {variant === "b" ? (
-          <>
-            <div className="cw-kicker"><Spark /> BrightSmile assistant</div>
-            <div className="cw-title serif">How can we <em>help</em> today?</div>
-          </>
-        ) : (
-          <div className="cw-id">
-            <span className="cw-ava" aria-hidden="true"><Spark /></span>
-            <div>
-              <div className="cw-name">{variant === "c" ? <span className="serif">Ask <em>BrightSmile</em></span> : "BrightSmile assistant"}</div>
-              <div className="cw-status"><i /> Answers instantly, any time</div>
-            </div>
-          </div>
-        )}
+        <div className="cw-kicker"><Spark /> BrightSmile assistant</div>
+        <div className="cw-title serif">How can we <em>help</em> today?</div>
         <button className="cw-x" onClick={() => setOpen(false)} aria-label="Close chat"><Close /></button>
       </div>
 
@@ -200,26 +173,11 @@ export default function ChatWidget({ variant: initial = "b" }: { variant?: Varia
   );
 
   return (
-    <div className={`cw cw-${variant}${open ? " cw-open" : ""}`}>
-      {open && variant === "b" && <div className="cw-scrim" onClick={() => setOpen(false)} />}
-      {open && panel}
-      {!open && variant === "c" && teaser && (
-        <div className="cw-teaser">
-          <button className="cw-tx" onClick={() => setTeaser(false)} aria-label="Dismiss"><Close /></button>
-          <p className="serif">Questions about prices or timings? <em>Ask me.</em></p>
-          <div className="cw-chips">
-            {CHIPS.slice(0, 3).map((c) => (
-              <button key={c} onClick={() => { setOpen(true); ask(c); }}>{c}</button>
-            ))}
-          </div>
-        </div>
+    <div className={`cw${open ? " cw-open" : ""}`}>
+      {open && <div className="cw-scrim" onClick={() => setOpen(false)} />}
+      {open ? panel : (
+        <button className="cw-launch" onClick={() => setOpen(true)}><Spark /> Ask a question</button>
       )}
-      {!open &&
-        (variant === "b" ? (
-          <button className="cw-launch cw-pill" onClick={() => setOpen(true)}><Spark /> Ask a question</button>
-        ) : (
-          <button className="cw-launch cw-round" onClick={() => setOpen(true)} aria-label="Open chat"><Bubble /></button>
-        ))}
     </div>
   );
 }
